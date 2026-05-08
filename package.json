@@ -1,0 +1,36 @@
+{
+  "name": "hive-mcp-tesla-energy",
+  "version": "1.0.0",
+  "description": "Tesla Fleet API energy endpoints wrapped with Hive post-quantum receipt envelope (Ed25519 + ML-DSA-65, did:hive, USDC on Base 8453)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "MOCK_MODE=true node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "tesla",
+    "energy",
+    "powerwall",
+    "megapack",
+    "hive",
+    "pq-receipt",
+    "did",
+    "ed25519",
+    "ml-dsa-65"
+  ],
+  "author": "Steve Rotzin <steve@thehiveryiq.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/srotzin/hive-mcp-tesla-energy.git"
+  },
+  "homepage": "https://thehiveryiq.com"
+}

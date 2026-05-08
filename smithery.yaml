@@ -1,0 +1,61 @@
+name: hive-mcp-tesla-energy
+version: 1.0.0
+description: >
+  Tesla Fleet API energy endpoints (live status, site info, calendar history,
+  backup history, backup reserve, operation mode, storm mode) wrapped with
+  Hive post-quantum receipt envelope — Ed25519 + ML-DSA-65 signatures,
+  did:hive DID anchoring, doctrine real-rails-only-pq-2031-survivable.
+  USDC settlement on Base 8453.
+
+license: MIT
+homepage: https://thehiveryiq.com
+repository: https://github.com/srotzin/hive-mcp-tesla-energy
+
+transport:
+  type: streamable-http
+  endpoint: /mcp
+  port: 3000
+
+auth:
+  type: env
+  env_vars:
+    - name: TESLA_ACCESS_TOKEN
+      description: >
+        Tesla Fleet API OAuth 2.0 access token. Obtain via developer.tesla.com.
+        Required scopes: energy_device_data (read), energy_cmds (write).
+      required: false
+    - name: MOCK_MODE
+      description: >
+        Set to "true" to return realistic mock responses without a Tesla token.
+        All mock responses include mode:"mock" field.
+      required: false
+      default: "false"
+
+tools:
+  - name: tesla_energy_live_status
+    description: Real-time power flow and battery state for a Tesla energy site.
+  - name: tesla_energy_site_info
+    description: Configuration and component metadata for a Tesla energy site.
+  - name: tesla_energy_calendar_history
+    description: Daily energy production/consumption history for a Tesla energy site.
+  - name: tesla_energy_backup_history
+    description: Backup event history for a Tesla energy site.
+  - name: tesla_energy_set_backup_reserve
+    description: Set the backup reserve percentage (requires energy_cmds scope).
+  - name: tesla_energy_set_operation_mode
+    description: Set operation mode — self_consumption, backup, or autonomous.
+  - name: tesla_energy_set_storm_mode
+    description: Enable/disable storm watch mode for pre-charge to 100%.
+  - name: hive_verify_receipt
+    description: Verify a Hive PQ-receipt envelope (Ed25519 + ML-DSA-65 + did:hive).
+
+tags:
+  - tesla
+  - energy
+  - powerwall
+  - megapack
+  - solar
+  - pq-receipt
+  - post-quantum
+  - did
+  - hive
